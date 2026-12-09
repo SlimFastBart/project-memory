@@ -195,7 +195,7 @@ python -m docsearch eval-answers --corpus highway --set main --retriever hybrid 
 
 ## Built with
 
-Built with spec-forge, my own AI coding agent (no link yet).
+Built with [spec-forge](https://github.com/SlimFastBart/spec-forge), my own AI coding agent.
 
 ## Licence
 
