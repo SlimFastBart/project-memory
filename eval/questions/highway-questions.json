@@ -1,0 +1,128 @@
+[
+  {
+    "id": "H01",
+    "question": "What is the minimum tyre tread depth for a car?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      132
+    ]
+  },
+  {
+    "id": "H02",
+    "question": "What is the legal limit of breath alcohol for driving?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      32
+    ]
+  },
+  {
+    "id": "H03",
+    "question": "What is the typical overall stopping distance at 30 mph?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      45
+    ]
+  },
+  {
+    "id": "H04",
+    "question": "How big a gap should I leave behind the vehicle in front on fast-moving roads?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      44,
+      45
+    ]
+  },
+  {
+    "id": "H05",
+    "question": "Who has priority when I reach a roundabout?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      67
+    ]
+  },
+  {
+    "id": "H06",
+    "question": "When am I allowed to use fog lights?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      40,
+      82
+    ]
+  },
+  {
+    "id": "H07",
+    "question": "What is the maximum speed for a car on a motorway?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      43,
+      90
+    ]
+  },
+  {
+    "id": "H08",
+    "question": "What should I do if my car breaks down on a motorway?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      94,
+      95
+    ]
+  },
+  {
+    "id": "H09",
+    "question": "May I use a hand-held mobile phone while driving?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      52
+    ]
+  },
+  {
+    "id": "H10",
+    "question": "What do double yellow lines mean?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      83,
+      118
+    ]
+  },
+  {
+    "id": "H11",
+    "question": "What happens to a new driver who gets six penalty points within two years of passing the test?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      130,
+      137
+    ]
+  },
+  {
+    "id": "H12",
+    "question": "What must a child under 14 wear when riding a horse?",
+    "files": [
+      "highway/highway-code-northern-ireland-2020.pdf"
+    ],
+    "pages": [
+      21
+    ]
+  }
+]

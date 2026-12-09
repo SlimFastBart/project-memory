@@ -1,0 +1,58 @@
+# Old single-corpus setup with pgvector and monitoring (kept unchanged below this line).
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "docsearch", "serve", "--host", "0.0.0.0", "--port", "8000", "--runner", "fake"]
+    environment:
+      DOCSEARCH_MODEL: ${DOCSEARCH_MODEL:-}
+      DOCSEARCH_BACKEND: ${DOCSEARCH_BACKEND:-}
+      # From a container the host's Ollama is http://host.docker.internal:11434
+      OLLAMA_HOST: ${OLLAMA_HOST:-}
+      DOCSEARCH_DSN: postgresql://docsearch:${POSTGRES_PASSWORD:-change-me-db}@db:5432/docsearch
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: docsearch
+      POSTGRES_DB: docsearch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docsearch -d docsearch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-change-me-grafana}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+
+volumes:
+  dbdata:

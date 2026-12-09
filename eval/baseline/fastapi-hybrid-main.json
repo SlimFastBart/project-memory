@@ -1,0 +1,10 @@
+{
+  "set": "main",
+  "recall_at_5": 0.95,
+  "mrr": 0.928125,
+  "questions": 40,
+  "misses": [
+    "Q04",
+    "Q10"
+  ]
+}

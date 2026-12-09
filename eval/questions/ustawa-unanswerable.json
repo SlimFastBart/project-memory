@@ -1,0 +1,18 @@
+[
+    {
+        "id":  "PU1",
+        "question":  "Ile punktów karnych dostaje się za przekroczenie prędkości?"
+    },
+    {
+        "id":  "PU2",
+        "question":  "Jak wygląda egzamin na prawo jazdy kategorii B?"
+    },
+    {
+        "id":  "PU3",
+        "question":  "Jak uzyskać pożyczkę na zakup samochodu?"
+    },
+    {
+        "id":  "PU4",
+        "question":  "Jaki jest podatek dochodowy od sprzedaży samochodu?"
+    }
+]

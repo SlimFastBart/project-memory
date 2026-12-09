@@ -1,0 +1,50 @@
+[
+    {
+        "id":  "U01",
+        "question":  "How do I schedule Docker containers with HashiCorp Nomad?"
+    },
+    {
+        "id":  "U02",
+        "question":  "How do I trigger a Jenkins pipeline from Docker Compose?"
+    },
+    {
+        "id":  "U04",
+        "question":  "How do I make Docker scale containers automatically based on CPU load?"
+    },
+    {
+        "id":  "U05",
+        "question":  "How do I deploy Docker containers to AWS Fargate?"
+    },
+    {
+        "id":  "U06",
+        "question":  "How do I run Docker containers inside Vagrant virtual machines?"
+    },
+    {
+        "id":  "U07",
+        "question":  "How do I manage Docker hosts with Rancher?"
+    },
+    {
+        "id":  "U08",
+        "question":  "How do I deploy a Docker Compose application on OpenShift?"
+    },
+    {
+        "id":  "U09",
+        "question":  "How do I send Docker container logs to Elasticsearch and Kibana?"
+    },
+    {
+        "id":  "U10",
+        "question":  "How do I set up a CircleCI pipeline that builds Docker images?"
+    },
+    {
+        "id":  "U11",
+        "question":  "How do I run Docker containers on a local Minikube cluster?"
+    },
+    {
+        "id":  "U12",
+        "question":  "How do I monitor Docker containers with Datadog?"
+    },
+    {
+        "id":  "U13",
+        "question":  "How do I connect Docker containers through an Istio service mesh?"
+    }
+]

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+uv.lock
+.spec-forge/
+Docs/Reports/*.log
+Docs/Reports/jobbase-*.txt
+runs/
+.cache/
+.env
+
+# spec-forge agent configuration (private tooling)
+spec-forge.json
+spec-forge-session.json
+.spec-forge/
+

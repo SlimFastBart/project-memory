@@ -1,0 +1,149 @@
+{
+  "questions": 12,
+  "faithfulness": 0.9907407407407408,
+  "citation_accuracy": 0.9550925925925925,
+  "refusal_rate": 1.0,
+  "unanswerable_questions": 12,
+  "cost_usd_per_question": 0.001008175,
+  "seconds_per_question": 3.1755833333333334,
+  "rows": [
+    {
+      "id": "D01",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0011428,
+      "seconds": 4.709,
+      "judged": true,
+      "judge_cost_usd": 0.0027748,
+      "empty": false
+    },
+    {
+      "id": "D02",
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.9166666666666666,
+      "refused": false,
+      "cost_usd": 0.0010756000000000001,
+      "seconds": 3.512,
+      "judged": true,
+      "judge_cost_usd": 0.00247678,
+      "empty": false
+    },
+    {
+      "id": "D03",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0009276,
+      "seconds": 2.693,
+      "judged": true,
+      "judge_cost_usd": 0.00225566,
+      "empty": false
+    },
+    {
+      "id": "D04",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0008225,
+      "seconds": 1.823,
+      "judged": true,
+      "judge_cost_usd": 0.0014988800000000002,
+      "empty": false
+    },
+    {
+      "id": "D05",
+      "faithfulness": 0.8888888888888888,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0009255000000000001,
+      "seconds": 3.597,
+      "judged": true,
+      "judge_cost_usd": 0.00411392,
+      "empty": false
+    },
+    {
+      "id": "D06",
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.6666666666666666,
+      "refused": false,
+      "cost_usd": 0.0009337000000000001,
+      "seconds": 2.813,
+      "judged": true,
+      "judge_cost_usd": 0.00257064,
+      "empty": false
+    },
+    {
+      "id": "D07",
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.8777777777777778,
+      "refused": false,
+      "cost_usd": 0.0011986000000000002,
+      "seconds": 4.303,
+      "judged": true,
+      "judge_cost_usd": 0.0026350999999999996,
+      "empty": false
+    },
+    {
+      "id": "D08",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0009375,
+      "seconds": 2.652,
+      "judged": true,
+      "judge_cost_usd": 0.0021334,
+      "empty": false
+    },
+    {
+      "id": "D09",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0009797000000000002,
+      "seconds": 2.731,
+      "judged": true,
+      "judge_cost_usd": 0.0018549200000000001,
+      "empty": false
+    },
+    {
+      "id": "D10",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0009485000000000001,
+      "seconds": 2.229,
+      "judged": true,
+      "judge_cost_usd": 0.00309006,
+      "empty": false
+    },
+    {
+      "id": "D11",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0010707000000000002,
+      "seconds": 3.275,
+      "judged": true,
+      "judge_cost_usd": 0.00270116,
+      "empty": false
+    },
+    {
+      "id": "D12",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0011354000000000002,
+      "seconds": 3.77,
+      "judged": true,
+      "judge_cost_usd": 0.00250326,
+      "empty": false
+    }
+  ],
+  "unjudged": 0,
+  "judge_cost_usd_per_question": 0.002550715,
+  "empty_answers": 0,
+  "set": "main",
+  "answer_model": "haiku",
+  "judge_model": "haiku"
+}

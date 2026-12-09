@@ -1,0 +1,86 @@
+[
+    {
+        "files":  [
+                      "compose/how-tos/profiles.md"
+                  ],
+        "id":  "D01",
+        "question":  "How do I make Compose start a service only when I ask for it, for example a debugging tool?"
+    },
+    {
+        "files":  [
+                      "compose/how-tos/startup-order.md"
+                  ],
+        "id":  "D02",
+        "question":  "How can Compose wait until a database is healthy before it starts my app?"
+    },
+    {
+        "files":  [
+                      "compose/how-tos/use-secrets.md"
+                  ],
+        "id":  "D03",
+        "question":  "Where is a Compose secret available inside the container?"
+    },
+    {
+        "files":  [
+                      "compose/how-tos/file-watch.md"
+                  ],
+        "id":  "D04",
+        "question":  "Can I use glob patterns in the paths of Compose Watch rules?"
+    },
+    {
+        "files":  [
+                      "compose/how-tos/environment-variables/envvars-precedence.md"
+                  ],
+        "id":  "D05",
+        "question":  "Which source wins when the same environment variable is set in several places in Compose?"
+    },
+    {
+        "files":  [
+                      "compose/how-tos/multiple-compose-files/include.md"
+                  ],
+        "id":  "D06",
+        "question":  "How do I reuse another Compose file as a building block without relative path problems?"
+    },
+    {
+        "files":  [
+                      "engine/daemon/live-restore.md"
+                  ],
+        "id":  "D07",
+        "question":  "How do I keep containers running while the Docker daemon is restarted or upgraded?"
+    },
+    {
+        "files":  [
+                      "engine/logging/drivers/local.md"
+                  ],
+        "id":  "D08",
+        "question":  "How much log data does the local logging driver keep per container by default?"
+    },
+    {
+        "files":  [
+                      "engine/manage-resources/pruning.md"
+                  ],
+        "id":  "D09",
+        "question":  "How do I remove only images that have no tag and are not used by any container?"
+    },
+    {
+        "files":  [
+                      "engine/network/drivers/host.md"
+                  ],
+        "id":  "D10",
+        "question":  "What happens to the -p option when a container uses host network mode?"
+    },
+    {
+        "files":  [
+                      "engine/daemon/prometheus.md"
+                  ],
+        "id":  "D11",
+        "question":  "How do I let Prometheus scrape metrics from the Docker daemon?"
+    },
+    {
+        "files":  [
+                      "engine/security/userns-remap.md"
+                  ],
+        "id":  "D12",
+        "question":  "How can the root user inside a container be mapped to an unprivileged user on the host?"
+    }
+]

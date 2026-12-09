@@ -1,0 +1,122 @@
+[
+    {
+        "pages":  [
+                      24
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P01",
+        "question":  "Jaka jest dopuszczalna prędkość samochodu osobowego na obszarze zabudowanym?"
+    },
+    {
+        "pages":  [
+                      24
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P02",
+        "question":  "Jaka jest prędkość dopuszczalna w strefie zamieszkania?"
+    },
+    {
+        "pages":  [
+                      24
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P03",
+        "question":  "Jaka jest dopuszczalna prędkość samochodu osobowego na autostradzie?"
+    },
+    {
+        "pages":  [
+                      25
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P04",
+        "question":  "Jaka jest prędkość dopuszczalna samochodu osobowego na drodze ekspresowej jednojezdniowej?"
+    },
+    {
+        "pages":  [
+                      37
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P05",
+        "question":  "W jakiej odległości przed przejściem dla pieszych zabrania się zatrzymania pojazdu?"
+    },
+    {
+        "pages":  [
+                      34
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P06",
+        "question":  "Kto jest zwolniony z obowiązku korzystania z pasów bezpieczeństwa?"
+    },
+    {
+        "pages":  [
+                      36
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P07",
+        "question":  "Czego zabrania się osobie w stanie nietrzeźwości?"
+    },
+    {
+        "pages":  [
+                      28
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P08",
+        "question":  "Co musi zrobić kierujący, gdy zbliża się do przejścia dla pieszych?"
+    },
+    {
+        "pages":  [
+                      39
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P09",
+        "question":  "Czy kierujący musi używać świateł mijania w ciągu dnia?"
+    },
+    {
+        "pages":  [
+                      30
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P10",
+        "question":  "Czy rowerzysta musi korzystać z drogi dla rowerów, jeśli taka jest wyznaczona?"
+    },
+    {
+        "pages":  [
+                      26
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P11",
+        "question":  "Czego musi się upewnić kierujący przed wyprzedzaniem?"
+    },
+    {
+        "pages":  [
+                      38
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "P12",
+        "question":  "W jakiej odległości od słupka lub tablicy przystanku zabrania się zatrzymania pojazdu?"
+    }
+]

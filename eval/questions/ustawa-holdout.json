@@ -1,0 +1,42 @@
+[
+    {
+        "pages":  [
+                      25
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "PH1",
+        "question":  "Jaka jest dopuszczalna prędkość zespołu pojazdów poza obszarem zabudowanym na pozostałych drogach?"
+    },
+    {
+        "pages":  [
+                      37
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "PH2",
+        "question":  "Czy wolno zatrzymać pojazd w tunelu?"
+    },
+    {
+        "pages":  [
+                      39
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "PH3",
+        "question":  "Czy w ciągu dnia można używać świateł do jazdy dziennej zamiast świateł mijania?"
+    },
+    {
+        "pages":  [
+                      36
+                  ],
+        "files":  [
+                      "ustawa/prawo-o-ruchu-drogowym-2024-1251.pdf"
+                  ],
+        "id":  "PH4",
+        "question":  "Co jest zabronione w związku z otwieraniem drzwi pojazdu?"
+    }
+]

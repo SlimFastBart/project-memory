@@ -1,0 +1,30 @@
+[
+    {
+        "files":  [
+                      "engine/logging/drivers/json-file.md"
+                  ],
+        "id":  "H01",
+        "question":  "How do I rotate the JSON log files of containers automatically?"
+    },
+    {
+        "files":  [
+                      "compose/how-tos/multiple-compose-files/extends.md"
+                  ],
+        "id":  "H02",
+        "question":  "Is the extends attribute supported when I deploy with docker stack deploy?"
+    },
+    {
+        "files":  [
+                      "engine/containers/resource_constraints.md"
+                  ],
+        "id":  "H03",
+        "question":  "What can happen on a Linux host when a container uses too much memory?"
+    },
+    {
+        "files":  [
+                      "engine/containers/start-containers-automatically.md"
+                  ],
+        "id":  "H04",
+        "question":  "Is a restart policy the same thing as live restore?"
+    }
+]

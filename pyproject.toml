@@ -1,0 +1,20 @@
+[project]
+name = "docsearch"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["numpy", "fastembed", "fastapi", "uvicorn", "httpx", "pypdf"]
+
+[project.optional-dependencies]
+tracking = ["mlflow"]
+postgres = ["psycopg[binary]"]
+graph = ["langgraph"]
+
+[tool.setuptools]
+packages = ["docsearch"]
+
+[tool.setuptools.package-data]
+docsearch = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

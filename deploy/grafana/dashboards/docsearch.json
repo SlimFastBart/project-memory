@@ -1,0 +1,45 @@
+{
+  "uid": "docsearch",
+  "title": "docsearch",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Questions per minute",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [{"refId": "A", "expr": "rate(docsearch_questions_total[5m]) * 60", "legendFormat": "questions/min"}]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Refusals per minute",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [{"refId": "A", "expr": "rate(docsearch_refusals_total[5m]) * 60", "legendFormat": "refusals/min"}]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Errors per minute",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "targets": [{"refId": "A", "expr": "rate(docsearch_errors_total[5m]) * 60", "legendFormat": "errors/min"}]
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "Cost total (USD)",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "fieldConfig": {"defaults": {"unit": "currencyUSD"}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "docsearch_cost_usd_total", "legendFormat": "cost"}]
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "Latency p50 / p95",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 16, "w": 24, "h": 8},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [
+        {"refId": "A", "expr": "histogram_quantile(0.50, sum by (le) (rate(docsearch_latency_seconds_bucket[5m])))", "legendFormat": "p50"},
+        {"refId": "B", "expr": "histogram_quantile(0.95, sum by (le) (rate(docsearch_latency_seconds_bucket[5m])))", "legendFormat": "p95"}
+      ]
+    }
+  ]
+}

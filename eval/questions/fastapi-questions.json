@@ -1,0 +1,282 @@
+[
+    {
+        "id":  "Q01",
+        "question":  "How do I run code before the application starts receiving requests?",
+        "files":  [
+                      "advanced/events.md"
+                  ]
+    },
+    {
+        "id":  "Q02",
+        "question":  "How can I run something after the response was already sent to the client?",
+        "files":  [
+                      "tutorial/background-tasks.md"
+                  ]
+    },
+    {
+        "id":  "Q03",
+        "question":  "How do I split a big application into several files?",
+        "files":  [
+                      "tutorial/bigger-applications.md"
+                  ]
+    },
+    {
+        "id":  "Q04",
+        "question":  "How do I let a frontend on another domain call my API?",
+        "files":  [
+                      "tutorial/cors.md"
+                  ]
+    },
+    {
+        "id":  "Q05",
+        "question":  "How do I let a client upload a file?",
+        "files":  [
+                      "tutorial/request-files.md"
+                  ]
+    },
+    {
+        "id":  "Q06",
+        "question":  "How do I receive form fields instead of JSON?",
+        "files":  [
+                      "tutorial/request-forms.md"
+                  ]
+    },
+    {
+        "id":  "Q07",
+        "question":  "How do I return an error with a custom status code to the client?",
+        "files":  [
+                      "tutorial/handling-errors.md"
+                  ]
+    },
+    {
+        "id":  "Q08",
+        "question":  "How can I write tests for my application?",
+        "files":  [
+                      "tutorial/testing.md"
+                  ]
+    },
+    {
+        "id":  "Q09",
+        "question":  "How do I stream data to the browser with Server-Sent Events?",
+        "files":  [
+                      "tutorial/server-sent-events.md"
+                  ]
+    },
+    {
+        "id":  "Q10",
+        "question":  "How can I read a header sent by the client?",
+        "files":  [
+                      "tutorial/header-params.md"
+                  ]
+    },
+    {
+        "id":  "Q11",
+        "question":  "How do I use OAuth2 scopes for fine-grained permissions?",
+        "files":  [
+                      "advanced/security/oauth2-scopes.md"
+                  ]
+    },
+    {
+        "id":  "Q12",
+        "question":  "How do I protect an endpoint with HTTP Basic authentication?",
+        "files":  [
+                      "advanced/security/http-basic-auth.md"
+                  ]
+    },
+    {
+        "id":  "Q13",
+        "question":  "How do I package the app in a Docker container image?",
+        "files":  [
+                      "deployment/docker.md"
+                  ]
+    },
+    {
+        "id":  "Q14",
+        "question":  "How do I run several worker processes with Uvicorn?",
+        "files":  [
+                      "deployment/server-workers.md"
+                  ]
+    },
+    {
+        "id":  "Q15",
+        "question":  "What changes when the app runs behind Nginx or Traefik?",
+        "files":  [
+                      "advanced/behind-a-proxy.md"
+                  ]
+    },
+    {
+        "id":  "Q16",
+        "question":  "How do I add WebSocket endpoints?",
+        "files":  [
+                      "advanced/websockets.md"
+                  ]
+    },
+    {
+        "id":  "Q17",
+        "question":  "How do I render HTML with Jinja2 templates?",
+        "files":  [
+                      "advanced/templates.md"
+                  ]
+    },
+    {
+        "id":  "Q18",
+        "question":  "How do I mount a second independent app inside my app?",
+        "files":  [
+                      "advanced/sub-applications.md"
+                  ]
+    },
+    {
+        "id":  "Q19",
+        "question":  "How do I read configuration from environment variables?",
+        "files":  [
+                      "advanced/settings.md"
+                  ]
+    },
+    {
+        "id":  "Q20",
+        "question":  "How do I move an old app from Pydantic v1 to v2?",
+        "files":  [
+                      "how-to/migrate-from-pydantic-v1-to-pydantic-v2.md"
+                  ]
+    },
+    {
+        "id":  "Q21",
+        "question":  "How can I combine GraphQL with my path operations?",
+        "files":  [
+                      "how-to/graphql.md"
+                  ]
+    },
+    {
+        "id":  "Q22",
+        "question":  "How do I modify the generated OpenAPI schema?",
+        "files":  [
+                      "how-to/extending-openapi.md"
+                  ]
+    },
+    {
+        "id":  "Q23",
+        "question":  "How do I add example request data to the docs?",
+        "files":  [
+                      "tutorial/schema-extra-example.md"
+                  ]
+    },
+    {
+        "id":  "Q24",
+        "question":  "How do I declare deeply nested models in a request body?",
+        "files":  [
+                      "tutorial/body-nested-models.md"
+                  ]
+    },
+    {
+        "id":  "Q25",
+        "question":  "How do I update an item with PUT or PATCH?",
+        "files":  [
+                      "tutorial/body-updates.md"
+                  ]
+    },
+    {
+        "id":  "Q26",
+        "question":  "How do I limit the maximum size of a request body?",
+        "files":  [
+                      "advanced/request-body-limits.md"
+                  ]
+    },
+    {
+        "id":  "Q27",
+        "question":  "How do I return custom HTML, a stream or a file as the response?",
+        "files":  [
+                      "advanced/custom-response.md"
+                  ]
+    },
+    {
+        "id":  "Q28",
+        "question":  "How do I run a dependency in the decorator when I do not need its return value?",
+        "files":  [
+                      "tutorial/dependencies/dependencies-in-path-operation-decorators.md"
+                  ]
+    },
+    {
+        "id":  "Q29",
+        "question":  "How do dependencies with yield run cleanup code after the request?",
+        "files":  [
+                      "tutorial/dependencies/dependencies-with-yield.md"
+                  ]
+    },
+    {
+        "id":  "Q30",
+        "question":  "Can a class be used as a dependency?",
+        "files":  [
+                      "tutorial/dependencies/classes-as-dependencies.md"
+                  ]
+    },
+    {
+        "id":  "Q31",
+        "question":  "How do I connect the app to a relational database with SQLModel?",
+        "files":  [
+                      "tutorial/sql-databases.md"
+                  ]
+    },
+    {
+        "id":  "Q32",
+        "question":  "How do I add a middleware that runs for every request?",
+        "files":  [
+                      "tutorial/middleware.md"
+                  ]
+    },
+    {
+        "id":  "Q33",
+        "question":  "How do I set the HTTP status code of a response?",
+        "files":  [
+                      "tutorial/response-status-code.md"
+                  ]
+    },
+    {
+        "id":  "Q34",
+        "question":  "How do I filter the data returned by an endpoint with a response model?",
+        "files":  [
+                      "tutorial/response-model.md"
+                  ]
+    },
+    {
+        "id":  "Q35",
+        "question":  "How do I create JWT access tokens after verifying a password?",
+        "files":  [
+                      "tutorial/security/oauth2-jwt.md"
+                  ]
+    },
+    {
+        "id":  "Q36",
+        "question":  "How do I get the current user inside a path operation?",
+        "files":  [
+                      "tutorial/security/get-current-user.md"
+                  ]
+    },
+    {
+        "id":  "Q37",
+        "question":  "How do I stream a sequence of JSON objects line by line?",
+        "files":  [
+                      "tutorial/stream-json-lines.md"
+                  ]
+    },
+    {
+        "id":  "Q38",
+        "question":  "Which deployment concepts matter, such as restarts and replication?",
+        "files":  [
+                      "deployment/concepts.md"
+                  ]
+    },
+    {
+        "id":  "Q39",
+        "question":  "When should I use async def and when a normal def?",
+        "files":  [
+                      "async.md"
+                  ]
+    },
+    {
+        "id":  "Q40",
+        "question":  "How do I declare a group of related cookies with a Pydantic model?",
+        "files":  [
+                      "tutorial/cookie-param-models.md"
+                  ]
+    }
+]

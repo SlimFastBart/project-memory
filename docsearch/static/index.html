@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>docsearch - questions about your documents</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5f8a'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l7 7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --card: #ffffff;
+    --text: #1c1b19;
+    --muted: #57534e;
+    --border: #dcdad5;
+    --accent: #0f5f8a;
+    --accent-text: #ffffff;
+    --chip-bg: #e2eff7;
+    --hl: #fff3c4;
+    --error: #9b1c1c;
+    --error-bg: #fdecec;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --card: #1d2026;
+      --text: #ebe9e6;
+      --muted: #a9a6a0;
+      --border: #373b43;
+      --accent: #7cc4ee;
+      --accent-text: #0b1620;
+      --chip-bg: #223446;
+      --hl: #4a3f12;
+      --error: #ff9b9b;
+      --error-bg: #3a1c1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 1rem; line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+  header { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.25rem; letter-spacing: -0.01em; }
+  .tagline { margin: 0; color: var(--muted); }
+  form { display: flex; gap: 0.5rem; }
+  input { flex: 1; min-width: 0; font: inherit; padding: 0.65rem 0.8rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+  select { font: inherit; max-width: 14rem; padding: 0.65rem 0.5rem; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+  select:disabled { opacity: 0.55; cursor: not-allowed; }
+  #model-note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+  input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; }
+  #ask, .retry { padding: 0.65rem 1.1rem; font-weight: 600; color: var(--accent-text); background: var(--accent); border: 1px solid var(--accent); }
+  #ask:disabled { opacity: 0.55; cursor: not-allowed; }
+  .examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+  .example { font-size: 0.875rem; padding: 0.35rem 0.75rem; color: var(--text); background: var(--card); border: 1px solid var(--border); text-align: left; }
+  .example:hover { border-color: var(--accent); }
+  #status { margin: 1.5rem 0 0; color: var(--muted); }
+  #result { margin-top: 1.5rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; }
+  .answer-text { font-size: 1.0625rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+  .answer-par { margin: 0 0 0.6em; }
+  .answer-list { margin: 0 0 0.6em; padding-left: 1.4em; white-space: normal; }
+  .answer-text code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; }
+  .chip { font: inherit; font-size: 0.75rem; font-weight: 600; line-height: 1; padding: 0.2rem 0.45rem; margin: 0 0.1rem; color: var(--accent); background: var(--chip-bg); border: 1px solid var(--accent); border-radius: 999px; vertical-align: 0.1em; }
+  .chip-missing { color: var(--muted); background: transparent; border-color: var(--border); cursor: default; }
+  .card.refusal { border-style: dashed; }
+  .refusal-label { margin: 0 0 0.35rem; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+  .card.error { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+  .error-text { margin: 0 0 0.75rem; font-weight: 600; }
+  .card.error .retry { color: var(--bg); background: var(--error); border-color: var(--error); }
+  h2 { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 1.5rem 0 0.5rem; }
+  .sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .source { display: flex; gap: 0.75rem; padding: 0.75rem 1rem; }
+  .source.hl { background: var(--hl); border-color: var(--accent); }
+  .num { flex: none; font-weight: 700; color: var(--accent); }
+  .source-body { min-width: 0; }
+  .path { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); overflow-wrap: anywhere; }
+  .heading { font-weight: 600; overflow-wrap: anywhere; }
+  mark { background: var(--hl); color: var(--text); border-radius: 2px; padding: 0 0.1em; }
+  .fragment {margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+  details.whole { margin-top: 0.35rem; }
+  details.whole summary { cursor: pointer; color: var(--muted); font-size: 0.875rem; }
+  details.others { margin-top: 0.75rem; }
+  details.others summary { cursor: pointer; color: var(--muted); font-size: 0.875rem; }
+  details.others .sources { margin-top: 0.6rem; }
+  .meta { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--muted); }
+  .upload { margin: 0.75rem 0 0; padding: 0.75rem 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .upload-row { display: flex; gap: 0.5rem; align-items: center; }
+  .upload-btn, .upload-remove { font-size: 0.875rem; padding: 0.4rem 0.8rem; color: var(--text); background: var(--card); border: 1px solid var(--border); }
+  .upload-btn:hover, .upload-remove:hover { border-color: var(--accent); }
+  .upload-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .upload-status { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+  .upload-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+  .upload-list li { display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 0.8125rem; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) {
+    main { padding-top: 1.25rem; }
+    form { flex-direction: column; }
+    #ask { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>docsearch</h1>
+  <p class="tagline" id="tagline">Questions about the documentation, answered with sources</p>
+</header>
+<form id="form">
+  <select id="corpus" aria-label="Corpus" hidden></select>
+  <input id="question" type="text" placeholder="Ask about the documentation" aria-label="Your question" autocomplete="off">
+  <select id="model" aria-label="Model" disabled></select>
+  <button id="ask" type="submit">Ask</button>
+</form>
+<section id="upload-box" class="upload" hidden>
+  <div class="upload-row">
+    <input id="upload-file" type="file" accept=".md,.pdf" aria-label="File to add">
+    <button id="upload-btn" type="button" class="upload-btn">Add file</button>
+  </div>
+  <p id="upload-status" class="upload-status" aria-live="polite"></p>
+  <ul id="upload-list" class="upload-list"></ul>
+</section>
+<p id="model-note" hidden>No model found. Install Claude Code and run "claude login", or start Ollama and run "ollama pull qwen2.5:7b".</p>
+<ul class="examples" id="examples">
+  <li><button type="button" class="example">How do I declare a query parameter?</button></li>
+  <li><button type="button" class="example">How do I add an OAuth2 password flow?</button></li>
+  <li><button type="button" class="example">How can I run background tasks?</button></li>
+</ul>
+<p id="status" hidden></p>
+<div id="result" aria-live="polite"></div>
+</main>
+<script>
+(function () {
+  // Pure: splits answer text into text parts and [n] chips. A number with no
+  // matching source (n < 1 or n > count) becomes a chip with ok = false.
+  function formatAnswer(text, count) {
+    var parts = [];
+    var re = /\[(\d+)\]/g;
+    var last = 0;
+    var m;
+    text = String(text);
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) parts.push({ type: "text", value: text.slice(last, m.index) });
+      var n = Number(m[1]);
+      parts.push({ type: "chip", n: n, ok: n >= 1 && n <= count });
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) parts.push({ type: "text", value: text.slice(last) });
+    return parts;
+  }
+
+  var form = document.getElementById("form");
+  var input = document.getElementById("question");
+  var button = document.getElementById("ask");
+  var statusEl = document.getElementById("status");
+  var result = document.getElementById("result");
+  var modelSelect = document.getElementById("model");
+  var modelNote = document.getElementById("model-note");
+  var corpusSelect = document.getElementById("corpus");
+  var taglineEl = document.getElementById("tagline");
+  var examplesEl = document.getElementById("examples");
+  var labels = {};
+  var lastQuestion = "";
+  var lastTerms;
+  var corpora = [];
+  var noModel = false;
+  var defaultTagline = taglineEl.textContent;
+
+  function bindExample(b) {
+    b.addEventListener("click", function () {
+      if (button.disabled) return;
+      input.value = b.textContent;
+      ask(input.value);
+    });
+  }
+
+  function selectedCorpus() {
+    for (var i = 0; i < corpora.length; i++) {
+      if (corpora[i].name === corpusSelect.value) return corpora[i];
+    }
+    return corpora.length ? corpora[0] : null;
+  }
+
+  function applyCorpus() {
+    var c = selectedCorpus();
+    if (!c) return;
+    taglineEl.textContent = noModel
+      ? "Search in " + c.title
+      : "Questions about " + c.title + ", answered with sources";
+    if (c.examples && c.examples.length) {
+      examplesEl.textContent = "";
+      c.examples.forEach(function (text) {
+        var li = document.createElement("li");
+        var b = el("button", "example", text);
+        b.type = "button";
+        bindExample(b);
+        li.appendChild(b);
+        examplesEl.appendChild(li);
+      });
+    }
+  }
+
+  corpusSelect.addEventListener("change", applyCorpus);
+
+  fetch("/corpora").then(function (r) { return r.json(); }).then(function (data) {
+    corpora = data.corpora || [];
+    if (!corpora.length) return;
+    corpora.forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = c.title;
+      corpusSelect.appendChild(opt);
+    });
+    if (data.default) corpusSelect.value = data.default;
+    if (corpora.length > 1) corpusSelect.hidden = false;
+    applyCorpus();
+  }).catch(function () {
+    taglineEl.textContent = defaultTagline;
+  });
+
+  fetch("/backends").then(function (r) { return r.json(); }).then(function (data) {
+    var options = data.options || [];
+    options.forEach(function (o) {
+      labels[o.id] = o.label;
+      var opt = document.createElement("option");
+      opt.value = o.id;
+      opt.textContent = o.label;
+      modelSelect.appendChild(opt);
+    });
+    if (options.length) {
+      if (data.default) modelSelect.value = data.default;
+      modelSelect.disabled = false;
+    } else {
+      // Search-only mode: no model note, no model select, search wording.
+      noModel = true;
+      modelNote.hidden = true;
+      modelSelect.hidden = true;
+      button.textContent = "Search";
+      input.placeholder = "Search the documentation";
+      if (corpora.length) applyCorpus();
+      else taglineEl.textContent = "Search in the documentation";
+    }
+  }).catch(function () {
+    modelNote.hidden = false;
+  });
+
+  // Uploads: only when the server says they are enabled; otherwise no block and no upload call.
+  var uploadBox = document.getElementById("upload-box");
+  var uploadFile = document.getElementById("upload-file");
+  var uploadBtn = document.getElementById("upload-btn");
+  var uploadStatus = document.getElementById("upload-status");
+  var uploadList = document.getElementById("upload-list");
+
+  var uploadCount = null; // null until the list of uploaded files is known
+  var uploadInfoText = "";
+
+  function updateUploadHint() {
+    var f = uploadFile.files && uploadFile.files[0];
+    uploadStatus.style.color = "";
+    uploadStatus.textContent = f ? "Press Add file to upload " + f.name + "." : uploadInfoText;
+  }
+
+  uploadFile.addEventListener("change", updateUploadHint);
+
+  function refreshUploads() {
+    fetch("/uploads").then(function (r) { return r.json(); }).then(function (data) {
+      uploadList.textContent = "";
+      uploadCount = (data.files || []).length;
+      (data.files || []).forEach(function (name) {
+        var li = el("li", "", name);
+        var rm = el("button", "upload-remove", "Remove");
+        rm.type = "button";
+        rm.addEventListener("click", function () {
+          fetch("/upload?name=" + encodeURIComponent(name), { method: "DELETE" }).then(function (r) {
+            uploadStatus.textContent = r.ok ? "Removed " + name : "Could not remove " + name;
+            refreshUploads();
+          }).catch(function () { uploadStatus.textContent = "Could not remove " + name; });
+        });
+        li.appendChild(rm);
+        uploadList.appendChild(li);
+      });
+    }).catch(function () {});
+  }
+
+  uploadBtn.addEventListener("click", function () {
+    var file = uploadFile.files && uploadFile.files[0];
+    if (!file) { uploadStatus.textContent = "Choose a .md or .pdf file first"; return; }
+    uploadBtn.disabled = true;
+    uploadStatus.style.color = "";
+    uploadStatus.textContent = "Adding " + file.name + "...";
+    fetch("/upload?name=" + encodeURIComponent(file.name), {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream" },
+      body: file
+    }).then(function (r) {
+      return r.json().then(function (data) {
+        if (!r.ok) { uploadStatus.textContent = "Not added: " + (data.error || "error"); return; }
+        if (data.warning) {
+          uploadStatus.textContent = data.name + ": " + data.warning;
+          uploadStatus.style.color = "var(--error)";
+          refreshUploads();
+          return;
+        }
+        uploadStatus.style.color = "";
+        uploadStatus.textContent = "Added " + data.name + ". You can search it now.";
+        uploadFile.value = "";
+        corpusSelect.value = "uploads";
+        uploadCount = Math.max(uploadCount || 0, 1);
+        applyCorpus();
+        refreshUploads();
+      });
+    }).catch(function () {
+      uploadStatus.textContent = "Not added: something went wrong";
+    }).then(function () {
+      uploadBtn.disabled = false;
+    });
+  });
+
+  fetch("/upload-info").then(function (r) { return r.json(); }).then(function (info) {
+    if (!info.enabled) return;
+    uploadBox.hidden = false;
+    uploadInfoText = "Only " + (info.extensions || []).join(" and ") + " files, up to " + info.max_mb + " MB.";
+    updateUploadHint();
+    refreshUploads();
+  }).catch(function () {});
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function clearResult() {
+    result.textContent = "";
+  }
+
+  function showError(text) {
+    clearResult();
+    statusEl.hidden = true;
+    var card = el("div", "card error");
+    card.appendChild(el("p", "error-text", text));
+    var retry = el("button", "retry", "Retry");
+    retry.type = "button";
+    retry.addEventListener("click", function () { ask(lastQuestion); });
+    card.appendChild(retry);
+    result.appendChild(card);
+  }
+
+  // Fills a node with text; words that start with a term are wrapped in <mark>.
+  // "terms" comes from the server (stopword-free stems of at most 6 characters);
+  // without it the query words are used minus a few filler words. DOM methods only.
+  var FILLER = ["the", "for", "and", "are", "was", "with", "you", "not", "that", "this"];
+
+  function appendHighlighted(node, text, query, terms) {
+    var prefixes = Array.isArray(terms) ? terms.map(function (t) { return String(t).toLowerCase(); }) :
+      (String(query).toLowerCase().match(/[\p{L}\p{N}_]+/gu) || [])
+        .filter(function (w) { return w.length >= 3 && FILLER.indexOf(w) < 0; })
+        .map(function (w) { return w.slice(0, 5); });
+    text = String(text);
+    var re = /[\p{L}\p{N}_]+/gu;
+    var last = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      var word = m[0].toLowerCase();
+      var hit = word.length >= 3 && prefixes.some(function (p) { return word.startsWith(p); });
+      if (!hit) continue;
+      if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var mark = document.createElement("mark");
+      mark.textContent = m[0];
+      node.appendChild(mark);
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function sourceCard(s, n) {
+    var li = el("li", "card source");
+    li.id = "source-" + n;
+    li.appendChild(el("span", "num", String(n)));
+    var body = el("div", "source-body");
+    body.appendChild(el("div", "path", s.path));
+    if (s.heading) body.appendChild(el("div", "heading", s.heading));
+    if (s.excerpt) {
+      var ep = el("p", "fragment");
+      appendHighlighted(ep, s.excerpt, lastQuestion, lastTerms);
+      body.appendChild(ep);
+    } else if (s.text) {
+      var t = String(s.text);
+      body.appendChild(el("p", "fragment", t.length > 240 ? t.slice(0, 240) + "..." : t));
+    }
+    li.appendChild(body);
+    return li;
+  }
+
+  function jumpTo(n) {
+    var target = document.getElementById("source-" + n);
+    if (!target) return;
+    var open = target.closest("details");
+    if (open) open.open = true;
+    Array.prototype.forEach.call(result.querySelectorAll(".source.hl"), function (x) {
+      x.classList.remove("hl");
+    });
+    target.classList.add("hl");
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function chipFor(n, ok) {
+    if (!ok) return el("span", "chip chip-missing", String(n));
+    var chip = el("button", "chip", String(n));
+    chip.type = "button";
+    chip.setAttribute("aria-label", "Go to source " + n);
+    chip.addEventListener("click", function () { jumpTo(n); });
+    return chip;
+  }
+
+  var SPAN_TAGS = { bold: "strong", italic: "em", code: "code" };
+
+  function appendSpans(parent, spans, count) {
+    spans.forEach(function (s) {
+      if (s.type === "cite") {
+        var n = Number(s.value);
+        parent.appendChild(chipFor(n, n >= 1 && n <= count));
+      } else if (SPAN_TAGS[s.type]) {
+        parent.appendChild(el(SPAN_TAGS[s.type], "", String(s.value)));
+      } else {
+        parent.appendChild(document.createTextNode(String(s.value)));
+      }
+    });
+  }
+
+  function render(data) {
+    clearResult();
+    var sources = data.sources || [];
+    var blocks = Array.isArray(data.answer_blocks) ? data.answer_blocks : [];
+    var card = el("div", data.refused ? "card refusal" : "card answer");
+    if (data.refused) {
+      card.appendChild(el("p", "refusal-label", "No answer in the documentation"));
+      card.appendChild(el("p", "answer-text", data.answer));
+    } else if (blocks.length) {
+      var box = el("div", "answer-text");
+      blocks.forEach(function (b) {
+        if (b.type === "list") {
+          var ul = el("ul", "answer-list");
+          (b.items || []).forEach(function (spans) {
+            var li = el("li");
+            appendSpans(li, spans, sources.length);
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        } else {
+          var bp = el("p", "answer-par");
+          appendSpans(bp, b.spans || [], sources.length);
+          box.appendChild(bp);
+        }
+      });
+      card.appendChild(box);
+    } else {
+      var p = el("p", "answer-text");
+      formatAnswer(data.answer, sources.length).forEach(function (part) {
+        if (part.type === "text") {
+          p.appendChild(document.createTextNode(part.value));
+        } else {
+          p.appendChild(chipFor(part.n, part.ok));
+        }
+      });
+      card.appendChild(p);
+    }
+    result.appendChild(card);
+
+    if (!data.refused && sources.length) {
+      var cited = {};
+      if (blocks.length) {
+        blocks.forEach(function (b) {
+          var all = b.type === "list" ? [].concat.apply([], b.items || []) : (b.spans || []);
+          all.forEach(function (s) {
+            var n = Number(s.value);
+            if (s.type === "cite" && n >= 1 && n <= sources.length) cited[n] = true;
+          });
+        });
+      } else {
+        formatAnswer(data.answer, sources.length).forEach(function (part) {
+          if (part.type === "chip" && part.ok) cited[part.n] = true;
+        });
+      }
+      var main = el("ol", "sources");
+      var rest = el("ol", "sources");
+      sources.forEach(function (s, i) {
+        (cited[i + 1] ? main : rest).appendChild(sourceCard(s, i + 1));
+      });
+      if (main.children.length) {
+        result.appendChild(el("h2", "", "Sources"));
+        result.appendChild(main);
+      }
+      if (rest.children.length) {
+        var d = el("details", "others");
+        d.appendChild(el("summary", "", "Other retrieved fragments"));
+        d.appendChild(rest);
+        result.appendChild(d);
+      }
+    }
+    result.appendChild(el("p", "meta",
+      "Cost: $" + Number(data.cost_usd).toFixed(4) + " | Time: " + Number(data.seconds).toFixed(1) + " s" +
+      (data.model ? " | Model: " + (labels[data.model] || data.model) : "")));
+  }
+
+  function fragmentCard(s) {
+    var card = el("li", "card source");
+    var body = el("div", "source-body");
+    body.appendChild(el("div", "path", s.path));
+    if (s.page !== null && s.page !== undefined) body.appendChild(el("div", "path", "page " + s.page));
+    if (s.heading) body.appendChild(el("div", "heading", s.heading));
+    if (s.excerpt) {
+      var xp = el("p", "fragment");
+      appendHighlighted(xp, s.excerpt, lastQuestion, lastTerms);
+      body.appendChild(xp);
+      if (s.text) {
+        var dt = el("details", "whole");
+        dt.appendChild(el("summary", "", "Show the whole fragment"));
+        var fp = el("p", "fragment");
+        appendHighlighted(fp, s.text, lastQuestion, lastTerms);
+        dt.appendChild(fp);
+        body.appendChild(dt);
+      }
+    } else if (s.text) {
+      var tp = el("p", "fragment");
+      appendHighlighted(tp, s.text, lastQuestion, lastTerms);
+      body.appendChild(tp);
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  function search(question) {
+    var url = "/search?q=" + encodeURIComponent(question);
+    if (corpusSelect.value) url += "&corpus=" + encodeURIComponent(corpusSelect.value);
+    fetch(url).then(function (r) {
+      if (r.status === 400 || r.status === 422) { showError("Type a question"); return; }
+      if (!r.ok) { showError("Something went wrong"); return; }
+      return r.json().then(function (data) {
+        statusEl.hidden = true;
+        clearResult();
+        lastTerms = data.terms;
+        result.appendChild(el("p", "meta", "Search only: showing the matching fragments."));
+        var list = el("ol", "sources");
+        (data.results || []).forEach(function (s) { list.appendChild(fragmentCard(s)); });
+        result.appendChild(list);
+      });
+    }).catch(function () {
+      showError("Something went wrong");
+    }).then(function () {
+      button.disabled = false;
+    });
+  }
+
+  function ask(question) {
+    lastQuestion = question;
+    if (corpusSelect.value === "uploads" && uploadCount === 0) {
+      clearResult();
+      statusEl.hidden = true;
+      result.appendChild(el("p", "meta", "No files uploaded yet. Choose a file above and press Add file."));
+      return;
+    }
+    button.disabled = true;
+    clearResult();
+    statusEl.hidden = false;
+    statusEl.textContent = "Searching the documentation...";
+    if (noModel) { search(question); return; }
+    var payload = { question: question };
+    if (modelSelect.value) payload.model = modelSelect.value;
+    if (corpusSelect.value) payload.corpus = corpusSelect.value;
+    fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (r.status === 502) { showError("The model call failed"); return; }
+      if (r.status === 422) { showError("Type a question"); return; }
+      if (!r.ok) { showError("Something went wrong"); return; }
+      return r.json().then(function (data) {
+        statusEl.hidden = true;
+        lastTerms = data.terms;
+        render(data);
+      });
+    }).catch(function () {
+      showError("Something went wrong");
+    }).then(function () {
+      button.disabled = false;
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (button.disabled) return;
+    ask(input.value);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".example"), bindExample);
+})();
+</script>
+</body>
+</html>

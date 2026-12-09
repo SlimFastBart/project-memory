@@ -1,0 +1,94 @@
+{
+  "questions": 10,
+  "faithfulness": 0.5833333333333333,
+  "citation_accuracy": 0.9057539682539683,
+  "refusal_rate": 1.0,
+  "unanswerable_questions": 10,
+  "cost_usd_per_question": 0.0,
+  "seconds_per_question": 1.8920869100000002,
+  "rows": [
+    {
+      "id": "H01",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 7.3080523
+    },
+    {
+      "id": "H02",
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.8095238095238094,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 2.1345536
+    },
+    {
+      "id": "H03",
+      "faithfulness": 0.0,
+      "citation_accuracy": null,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 0.5281155
+    },
+    {
+      "id": "H04",
+      "faithfulness": 0.0,
+      "citation_accuracy": null,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 0.5256332
+    },
+    {
+      "id": "H05",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 1.867873
+    },
+    {
+      "id": "H06",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 1.8217782
+    },
+    {
+      "id": "H07",
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 1.2803901
+    },
+    {
+      "id": "H08",
+      "faithfulness": 0.0,
+      "citation_accuracy": null,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 0.4855946
+    },
+    {
+      "id": "H09",
+      "faithfulness": 0.0,
+      "citation_accuracy": null,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 0.4227087
+    },
+    {
+      "id": "H10",
+      "faithfulness": 0.8333333333333334,
+      "citation_accuracy": 0.625,
+      "refused": false,
+      "cost_usd": 0.0,
+      "seconds": 2.5461699
+    }
+  ],
+  "set": "holdout",
+  "answer_model": "qwen2.5:7b",
+  "judge_model": "haiku"
+}

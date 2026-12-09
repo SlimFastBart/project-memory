@@ -1,0 +1,16 @@
+# Local use only: this file switches file upload on. There is no authentication.
+# Start with: docker compose -f docker-compose.upload.yml up
+services:
+  docsearch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "docsearch", "serve", "--corpora", "fastapi,docker,ustawa,highway", "--corpus-root", "corpus", "--retriever", "bm25", "--no-model", "--uploads-dir", "/data/uploads", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8080:8000"
+    volumes:
+      - uploads:/data/uploads
+    restart: unless-stopped
+
+volumes:
+  uploads:

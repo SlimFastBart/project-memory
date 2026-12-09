@@ -1,0 +1,72 @@
+[
+    {
+        "id":  "H01",
+        "question":  "How do I pass extra parameters to the Swagger UI?",
+        "files":  [
+                      "how-to/configure-swagger-ui.md"
+                  ]
+    },
+    {
+        "id":  "H02",
+        "question":  "How do I host the JavaScript and CSS of the docs UI myself?",
+        "files":  [
+                      "how-to/custom-docs-ui-assets.md"
+                  ]
+    },
+    {
+        "id":  "H03",
+        "question":  "How do I document webhooks that my app sends to users?",
+        "files":  [
+                      "advanced/openapi-webhooks.md"
+                  ]
+    },
+    {
+        "id":  "H04",
+        "question":  "How do I get telemetry such as traces and metrics from the API?",
+        "files":  [
+                      "advanced/opentelemetry.md"
+                  ]
+    },
+    {
+        "id":  "H05",
+        "question":  "How do I generate client libraries from the API?",
+        "files":  [
+                      "advanced/generate-clients.md"
+                  ]
+    },
+    {
+        "id":  "H06",
+        "question":  "How do I use dataclasses instead of Pydantic models?",
+        "files":  [
+                      "advanced/dataclasses.md"
+                  ]
+    },
+    {
+        "id":  "H07",
+        "question":  "How do I declare a group of headers as a model?",
+        "files":  [
+                      "tutorial/header-param-models.md"
+                  ]
+    },
+    {
+        "id":  "H08",
+        "question":  "How do I attach a debugger to the application?",
+        "files":  [
+                      "tutorial/debugging.md"
+                  ]
+    },
+    {
+        "id":  "H09",
+        "question":  "How do I serve a static single page frontend from the app?",
+        "files":  [
+                      "tutorial/frontend.md"
+                  ]
+    },
+    {
+        "id":  "H10",
+        "question":  "How do I send binary data inside JSON?",
+        "files":  [
+                      "advanced/json-base64-bytes.md"
+                  ]
+    }
+]
